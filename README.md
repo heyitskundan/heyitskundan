@@ -11,11 +11,16 @@
 
 ## About
 
-I'm a full-stack engineer with 8+ years of building products end to end: React and Angular front ends, Node.js and TypeScript back ends, AWS infrastructure, and the integrations that tie it all together. I've been the first engineer on a product and the tech lead of a 16-person team, often both at once.
+Engineering lead with 8+ years of experience building B2B and healthcare software.
 
-- **Enterprise SaaS:** a Chrome-extension platform serving **150K+ users**, 30K of them at **Johns Hopkins**, across ServiceNow, SAP, Workday and more
+- **Founding engineer at Visilant:** took a nonprofit eye-care platform from zero to **5 hospitals in 2 years**, multi-tenant, with HIPAA audit controls
+- **Technical lead at Ziplyne:** 16-person team, Chrome extension platform used by **150K+ enterprise users**, SAP/Workday/Coupa integrations, SOC 2
+
+A few specifics:
+
+- **Enterprise SaaS:** 30K+ of Ziplyne's users are at **Johns Hopkins**, across ServiceNow, SAP, Workday and more
 - **Identity and data:** SAML/OAuth2 SSO for 5 enterprise customers, and an HR data sync that scaled to **120K records**
-- **Healthcare:** a product taken from zero to **5 live hospitals in 2 years**, with an Epic integration and an ML screening pipeline that has seen **50,000+ patients**
+- **Healthcare:** an ML eye-screening pipeline that has seen **50,000+ patients**, and a working Epic SMART-on-FHIR prototype in the sandbox
 - **Compliance:** owned the engineering side of **HIPAA** and **SOC 2** audits
 - **AI tooling:** MCP servers, on-device speech-to-text and local-first apps
 
@@ -48,32 +53,33 @@ Ziplyne puts step-by-step guides on top of other companies' enterprise apps. The
 
 ### Visilant: a healthcare product from zero to 5 hospitals
 
-I was the only full-stack engineer on a team of 5, owning the React front end and the Node.js back end. Hospital customers needed results to land straight in the patient's Epic chart.
+I was the only full-stack engineer on a team of 5, owning the React front end and the Node.js back end. The diagram shows the ML screening flow next to a prototype Epic integration, which I built and ran against Epic's sandbox.
 
 ```mermaid
 flowchart LR
-  A["Visilant app<br/>React + Node.js"] -->|"JWT client assertion<br/>RS384 / JWKS"| B("Epic auth server")
+  A["Visilant app<br/>React + Node.js"] -->|"JWT client assertion<br/>RS384 / JWKS"| B("Epic sandbox<br/>auth server")
   B -->|"access token"| A
-  A -->|"FHIR R4 read / write"| C[("Epic FHIR API")]
+  A -->|"FHIR R4 read / write"| C[("Epic sandbox<br/>FHIR API")]
   C --- D["Patient · Observation<br/>DiagnosticReport<br/>ImagingStudy · Media<br/>ServiceRequest"]
   A -->|"eye images"| M["Production ML model"]
   M -->|"suggested diagnosis"| A
 ```
 
-- **Epic integration:** a SMART-on-FHIR backend client covering six FHIR resources, live in **5 hospitals within 2 years**
+- **Zero to 5 hospitals in 2 years:** built the platform from the first commit
+- **Epic prototype (sandbox):** a SMART-on-FHIR backend client covering six FHIR resources
 - **Seeker screening pipeline:** sends captured eye images to a production ML model and shows the suggested diagnosis to clinicians. **50,000+ patients** screened with partners including Aravind Eye Hospital and Dr. Shroff's Charity Eye Hospital
 - **Multi-tenant migration:** tenant-scoped request context, JWT tenant checks and tenant-scoped caching
-- **HIPAA audit passed:** owned the technical controls, audit-trail tables and ABHA health-ID handling
+- **HIPAA audit controls:** owned the technical controls, audit-trail tables and ABHA health-ID handling
 
 ## Open source and side projects
 
-- **[interop-gateway](https://github.com/heyitskundan/interop-gateway)**, **[hl7-fhir-translator](https://github.com/heyitskundan/hl7-fhir-translator)** and **[cda-fhir-translator](https://github.com/heyitskundan/cda-fhir-translator)**: TypeScript libraries on npm that convert HL7v2 and C-CDA to FHIR R4 and back without losing fields
+- **[interop-gateway](https://github.com/heyitskundan/interop-gateway)**: SDK for connecting to hospital EHRs. SMART-on-FHIR auth, HL7v2 over MLLP, US Core validation, hash-chained audit log, MCP server with 15 scope-checked tools
+- **[hl7-fhir-translator](https://github.com/heyitskundan/hl7-fhir-translator)**: deterministic HL7v2 to and from FHIR R4, with a field-level mapping trail
+- **[cda-fhir-translator](https://github.com/heyitskundan/cda-fhir-translator)**: deterministic C-CDA 2.1 to and from FHIR R4
 - **[whispr](https://github.com/heyitskundan/whispr)**: on-device push-to-talk speech-to-text in Python
 - **[daylog](https://github.com/heyitskundan/daylog)**: a local-first activity tracker with on-device OCR
 
-All of them are pinned below.
-
-`interop-gateway` also ships an **MCP server**, so an AI agent can work with a live system through 15 tools, with every call scope-checked and audit-logged first.
+The three interop projects are published on npm. All five are pinned below.
 
 ## Experience
 
@@ -97,7 +103,7 @@ All of them are pinned below.
 
 - Only full-stack engineer on a team of 5; owned the backend and the React front end
 - Took the product from scratch to 5 hospital deployments in 2 years
-- Built the Epic integration, the Seeker ML pipeline, the multi-tenant migration and the HIPAA technical controls
+- Built the Epic sandbox prototype, the Seeker ML pipeline, the multi-tenant migration and the HIPAA technical controls
 </details>
 
 <details>
