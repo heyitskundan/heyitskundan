@@ -81,7 +81,7 @@ flowchart LR
 - **[cda-fhir-translator](https://github.com/heyitskundan/cda-fhir-translator)**: deterministic C-CDA 2.1 to and from FHIR R4
 - **[whispr](https://github.com/heyitskundan/whispr)**: on-device push-to-talk speech-to-text in Python
 - **[daylog](https://github.com/heyitskundan/daylog)**: a local-first activity tracker with on-device OCR
-- **[BuildEMR](https://buildemr.in)** (personal venture): white-label, multi-tenant EHR platform (NestJS, Prisma, PostgreSQL row-level security, React) with TOTP MFA, an append-only audit log, a FHIR R4 API, ABHA lookup and oncology and dialysis modules. [Demo](https://demo.buildemr.in) · [Docs](https://docs.buildemr.in)
+- **[BuildEMR](https://buildemr.in)** (personal venture, [public demo](https://demo.buildemr.in)): white-label, multi-tenant EHR (NestJS, Prisma, PostgreSQL row-level security, React) with 15 add-on modules including oncology and dialysis, a FHIR R4 API, a DICOM viewer, TOTP MFA and an append-only audit log. [Docs](https://docs.buildemr.in)
 
 The three interop projects are published on npm.
 
